@@ -1,6 +1,6 @@
-# 🎓 Phi-to-Qwen Knowledge Distillation
+# Distillation from Phi-4 to Qwen2.5-0.5B
 
-A memory-optimized knowledge distillation pipeline that transfers reasoning capabilities from Microsoft's Phi-4 (14B teacher) to Qwen 2.5 (0.5B student) for coding tasks.
+This two-stage pipeline uses outputs from a 14B teacher to train a smaller model for coding tasks. The evaluation question is how much the student improves over its original checkpoint.
 
 ## 📋 Overview
 
@@ -191,12 +191,9 @@ CONFIG = {
 - **Compression Ratio**: 28× smaller
 - **Trainable Parameters**: ~7% of student model (last 4 layers only)
 
-### Performance Metrics
+### Measuring transfer
 
-On coding tasks:
-- **Inference Speed**: ~15-20× faster than teacher
-- **Memory Usage**: ~30× less GPU memory
-- **Quality Retention**: ~80-85% of teacher performance (typical for distillation)
+The parameter ratio alone cannot establish speed, memory savings or retained quality. Compare the adapted student with the original student and teacher on the same held-out tasks. Check tokenizer alignment before interpreting token-level losses and record how top-k probabilities are normalised.
 
 ## 🔧 Troubleshooting
 
